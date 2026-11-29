@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="./assets/css/style.css?v=2" />
+  <link rel="stylesheet" href="./assets/css/style.css?v=8" />
 </head>
 <body>
   <!-- Sticky Minimal Navigation -->
@@ -32,7 +32,7 @@
   </header>
 
   <main id="top">
-    <!-- Hero Title & Actions -->
+    <!-- Hero Title, Actions & Headline Metrics -->
     <section class="hero-header">
       <div class="container">
         <h1 class="paper-title" id="paper-title">Neural Motion Generator</h1>
@@ -41,6 +41,43 @@
         </p>
         <div class="authors-block" id="authors-block"></div>
         <div class="action-bar" id="action-bar"></div>
+      </div>
+
+      <div class="container-wide hero-metrics-wrap">
+        <div class="hero-kpi-bar">
+          <div class="kpi-item">
+            <div class="metric-value">
+              <span class="accent-blue">86.7%</span> <span class="sub-vs">vs &lt;0.6%</span>
+            </div>
+            <div class="metric-label">
+              APG vs. PPO from scratch (Franka, <em>K</em>=1–8)
+            </div>
+          </div>
+          <div class="kpi-item">
+            <div class="metric-value">
+              <span class="accent-blue">&gt;98%</span> <span class="sub-vs">both arms</span>
+            </div>
+            <div class="metric-label">
+              Zero-shot Free-space success (<em>K</em>=1–8)
+            </div>
+          </div>
+          <div class="kpi-item">
+            <div class="metric-value">
+              <span class="accent-sage">+4.4 pp</span> <span class="sub-vs">PiPER Atomic</span>
+            </div>
+            <div class="metric-label">
+              90.9% vs. 89.9% DLS-JL &amp; 86.5% cuRobo
+            </div>
+          </div>
+          <div class="kpi-item">
+            <div class="metric-value">
+              <span class="accent-ochre">0.30 ms</span> <span class="sub-vs">8.4&times; faster</span>
+            </div>
+            <div class="metric-label">
+              CUDA-Graph step (<em>B</em>=1) &middot; 4.8&times; <em>B</em>=64 throughput
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -84,56 +121,19 @@
       </div>
     </section>
 
-    <!-- Headline Metrics + Abstract -->
+    <!-- Abstract -->
     <section class="section section-subtle" id="abstract">
-      <div class="container">
-        <div class="metrics-strip">
-          <div class="metric-card">
-            <div class="metric-value">
-              <span class="accent-blue">86.7%</span> <span class="sub-vs">vs &lt;0.6%</span>
-            </div>
-            <div class="metric-label">
-              APG vs. PPO strict success from scratch (Franka, 500M, <em>K</em>=1–8)
-            </div>
-          </div>
-          <div class="metric-card">
-            <div class="metric-value">
-              <span class="accent-blue">&gt;98%</span>
-            </div>
-            <div class="metric-label">
-              Zero-shot Free-space geometry success on <em>K</em>=1–8 (both robots)
-            </div>
-          </div>
-          <div class="metric-card">
-            <div class="metric-value">
-              <span class="accent-sage">+4.4 pp</span>
-            </div>
-            <div class="metric-label">
-              Top PiPER Atomic reaching: 90.9% vs. 89.9% DLS-JL &amp; 86.5% cuRobo
-            </div>
-          </div>
-          <div class="metric-card">
-            <div class="metric-value">
-              <span class="accent-ochre">0.30 ms</span> <span class="sub-vs">8.4&times; faster</span>
-            </div>
-            <div class="metric-label">
-              Compiled CUDA-Graph policy step (3.3k steps/s); 8.4&times; faster than cuRobo (<em>B</em>=1), 4.8&times; throughput (<em>B</em>=64)
-            </div>
-          </div>
+      <div class="container-text">
+        <div class="section-header" style="margin-bottom:1.1rem;">
+          <h2 class="section-title">Abstract</h2>
         </div>
-
-        <div class="container-text" style="padding:0;">
-          <div class="section-header" style="margin-bottom:1.1rem;">
-            <h2 class="section-title">Abstract</h2>
-          </div>
-          <div class="abstract-text">
-            <p>
-              Learned motion generators typically imitate offline planners, inheriting their solver biases and data costs, while model-free reinforcement learning struggles to meet tight arrival tolerances over multi-goal sequences. We present <strong>Neural Motion Generator (NMG)</strong>, which trains one closed-loop policy per robot to satisfy variable-length, ordered sequences of joint, position, orientation, and full-pose constraints from random initialization, without demonstrations or task data.
-            </p>
-            <p>
-              NMG uses differentiable forward kinematics twice: to sample guaranteed-feasible goal sequences from bounded joint chains, and to backpropagate dense arrival costs across complete rollouts with analytic policy gradients (APG). Under a matched budget on Franka FR3, APG reaches <strong>86.7%</strong> strict sequence success where PPO stays below <strong>0.6%</strong>. Evaluated zero-shot on an obstacle-free kinematic benchmark across 7-DoF Franka FR3 and 6-DoF PiPER, NMG exceeds <strong>98%</strong> free-space success (+15 points over closed-loop differential IK on Franka full-pose sequences), extrapolates to unseen sequence lengths, recovers from <strong>1.0 rad</strong> joint disturbances, and transfers to manipulation-derived reaching tasks&mdash;surpassing cuRobo and differential IK on PiPER while trailing both on Franka. With constant per-step cost, compiled rollouts plan eight-goal full-pose sequences <strong>8.4&times;</strong> faster than cuRobo (4.9&times; retimed) at <strong>4.8&times;</strong> higher batched throughput.
-            </p>
-          </div>
+        <div class="abstract-text">
+          <p>
+            Learned motion generators typically imitate offline planners, inheriting their solver biases and data costs, while model-free reinforcement learning struggles to meet tight arrival tolerances over multi-goal sequences. We present <strong>Neural Motion Generator (NMG)</strong>, which trains one closed-loop policy per robot to satisfy variable-length, ordered sequences of joint, position, orientation, and full-pose constraints from random initialization, without demonstrations or task data.
+          </p>
+          <p>
+            NMG uses differentiable forward kinematics twice: to sample guaranteed-feasible goal sequences from bounded joint chains, and to backpropagate dense arrival costs across complete rollouts with analytic policy gradients (APG). Under a matched budget on Franka FR3, APG reaches <strong>86.7%</strong> strict sequence success where PPO stays below <strong>0.6%</strong>. Evaluated zero-shot on an obstacle-free kinematic benchmark across 7-DoF Franka FR3 and 6-DoF PiPER, NMG exceeds <strong>98%</strong> free-space success on sequences of up to eight goals. On Franka free-space full-pose sequences of up to eight goals, NMG outperforms closed-loop differential IK by about <strong>15 percentage points</strong> in success rate. NMG also extrapolates to unseen sequence lengths, recovers from <strong>1.0 rad</strong> joint disturbances, and transfers to manipulation-derived reaching tasks&mdash;surpassing cuRobo and differential IK on PiPER while trailing both on Franka. With constant per-step cost, compiled rollouts plan eight-goal full-pose sequences <strong>8.4&times;</strong> faster than cuRobo (4.9&times; retimed) at <strong>4.8&times;</strong> higher batched throughput.
+          </p>
         </div>
       </div>
     </section>
@@ -525,7 +525,7 @@
           </div>
         </div>
 
-        <!-- TAB 3: Runtime & Scaling -->
+        <!-- TAB 4: Runtime & Scaling -->
         <div class="tab-panel" id="tab-runtime">
           <div class="result-grid">
             <div class="card-box">
@@ -614,7 +614,7 @@
               <ul class="takeaway-list">
                 <li><strong>Constant-cost compiled step (0.30 ms at <em>B</em>=1):</strong> Fusing observation construction, the policy, FK, and arrival checks into one <code>torch.compile</code> CUDA Graph evaluates in <strong>0.30 ms</strong> at <em>B</em>=1 and <strong>0.40 ms</strong> at <em>B</em>=64, matching compiled DLS/DLS-JL step cost; executable timing is certified via TOPPRA retiming.</li>
                 <li><strong>Low single-query latency (8.4&times; raw, 4.9&times; retimed):</strong> At <em>B</em>=1, raw NMG cuts median latency from cuRobo's 103.8 ms to <strong>12.3 ms</strong> (<strong>21.4 ms</strong> retimed at 93.8% timed success; cuRobo additionally checks self-collision and smooths paths).</li>
-                <li><strong>Timeout tail explains DLS timings:</strong> Although DLS-JL finishes slightly earlier on easy queries (9.3 ms median), its 34.4% timeout tail makes raw NMG faster in mean latency (<strong>17.5</strong> vs. 28.1 ms) and inflates DLS/DLS-JL batched req/s (which count failed trajectories). At <em>B</em>=64, NMG scales to <strong>4.8&times;</strong> cuRobo's throughput (710.2 vs. 148.3 req/s).</li>
+                <li><strong>Accuracy vs. batched throughput against DLS:</strong> Lightweight 6&times;7 Jacobian solves give DLS and DLS-JL higher batched throughput at <em>B</em>=64 (even after discounting failures), whereas NMG avoids their 34.4% timeout tail to achieve much higher reliability (<strong>93.8%</strong> vs. 65.6%) and lower <em>B</em>=1 mean latency (<strong>17.5</strong> vs. 28.1 ms for DLS-JL), while still reaching <strong>4.8&times;</strong> cuRobo's throughput at <em>B</em>=64 (710.2 vs. 148.3 req/s).</li>
               </ul>
             </div>
 
@@ -626,7 +626,7 @@
           </div>
         </div>
 
-        <!-- TAB 4: Learning APG vs PPO -->
+        <!-- TAB 5: Learning APG vs PPO -->
         <div class="tab-panel" id="tab-learning">
           <div class="result-grid">
             <div class="card-box">
@@ -642,7 +642,7 @@
           </div>
         </div>
 
-        <!-- TAB 5: Closed-Loop & Context -->
+        <!-- TAB 6: Closed-Loop & Context -->
         <div class="tab-panel" id="tab-behavior">
           <div class="result-grid">
             <div class="card-box">
@@ -703,7 +703,7 @@
     </div>
   </div>
 
-  <script src="./site-config.js"></script>
-  <script src="./assets/js/main.js"></script>
+  <script src="./site-config.js?v=8"></script>
+  <script src="./assets/js/main.js?v=8"></script>
 </body>
 </html>

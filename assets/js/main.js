@@ -249,11 +249,12 @@
             const primary = idx === 0 ? " btn-primary" : "";
             const cls = `btn${primary}${disabled ? " is-disabled" : ""}`;
             const attrs = disabled
-              ? `href="javascript:void(0)" aria-disabled="true" title="${item.note || ""}"`
+              ? `href="javascript:void(0)" aria-disabled="true" title="${item.note || item.badge || ""}"`
               : item.url.startsWith("#")
               ? `href="${item.url}"`
               : `href="${item.url}" target="_blank" rel="noopener"`;
-            return `<a class="${cls}" ${attrs}>${ICONS[item.icon] || ""}<span>${item.label}</span></a>`;
+            const badgeHtml = item.badge ? `<span class="btn-badge">${item.badge}</span>` : "";
+            return `<a class="${cls}" ${attrs}>${ICONS[item.icon] || ""}<span>${item.label}</span>${badgeHtml}</a>`;
           })
           .join("");
       }
@@ -374,7 +375,7 @@
     const vid = lbMedia.querySelector("video");
     if (vid) vid.playbackRate = playbackRate;
     lbDesc.textContent = item.description;
-    lbMeta.textContent = item.metric;
+    lbMeta.textContent = item.lightboxMetric || item.metric;
     lbMeta.style.display = "inline-block";
     lightbox.classList.add("open");
     document.body.style.overflow = "hidden";
@@ -473,7 +474,13 @@
       if (data && typeof data === "object") {
         allRollouts = allRollouts.map((item) => {
           const m = data[item.id];
-          return m && m.metric ? { ...item, metric: m.metric } : item;
+          if (!m) return item;
+          const hasCuratedComparison = /%|vs|Trained|100%/.test(item.metric);
+          const tileMetric = hasCuratedComparison ? item.metric : (m.metric || item.metric);
+          const lbMetric = hasCuratedComparison && m.steps
+            ? `${item.metric} · ${m.steps} steps`
+            : (m.metric || item.metric);
+          return { ...item, metric: tileMetric, lightboxMetric: lbMetric };
         });
         renderWall();
       }
