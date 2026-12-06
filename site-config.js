@@ -21,14 +21,14 @@ window.NMG_SITE_CONFIG = {
 
   // Used when anonymous === false
   publicAuthors: [
-    { name: "Chen Yang", url: "https://yangchen73.github.io/", affilIds: [1, 2] },
-    { name: "Yueci Deng", url: "https://yuecideng.github.io/", affilIds: [1, 2] },
-    { name: "Zhiyuan Hong", url: "https://github.com/Tian-Tin", affilIds: [3] },
-    { name: "Xudong Han", url: "https://hanxudong.cc/", affilIds: [2, 4] },
+    { name: "Chen Yang", url: "", affilIds: [1, 2] },
+    { name: "Yueci Deng", url: "", affilIds: [1, 2] },
+    { name: "Zhiyuan Hong", url: "", affilIds: [3] },
+    { name: "Xudong Han", url: "", affilIds: [2, 4] },
     { name: "Jian Chen", url: "", affilIds: [2] },
     { name: "Jietao Chen", url: "", affilIds: [2] },
-    { name: "Kui Jia", url: "http://kuijia.site/", affilIds: [1, 2] },
-    { name: "Guiliang Liu", url: "https://guiliang.me/", affilIds: [1] }
+    { name: "Kui Jia", url: "", affilIds: [1, 2] },
+    { name: "Guiliang Liu", url: "", affilIds: [1] }
   ],
   affiliations: [
     { id: 1, name: "The Chinese University of Hong Kong, Shenzhen" },
