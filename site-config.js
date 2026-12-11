@@ -8,7 +8,7 @@ window.NMG_SITE_CONFIG = {
   anonymous: false,
 
   title: "Neural Motion Generator",
-  subtitle: "Learning Ordered Constraint Satisfaction without Demonstrations",
+  subtitle: "Learning Ordered Multi-Goal Motion without Demonstrations",
 
   // Optional short label shown beside the topbar mark (leave "" to omit)
   brandSubtitle: "Neural Motion Generator",
@@ -49,14 +49,14 @@ window.NMG_SITE_CONFIG = {
   },
 
   bibtexAnonymous: `@article{nmg2026,
-  title   = {Neural Motion Generator: Learning Ordered Constraint Satisfaction without Demonstrations},
+  title   = {Neural Motion Generator: Learning Ordered Multi-Goal Motion without Demonstrations},
   author  = {Anonymous Authors},
   journal = {Preprint},
   year    = {2026}
 }`,
 
   bibtexPublic: `@article{yang2026nmg,
-  title   = {Neural Motion Generator: Learning Ordered Constraint Satisfaction without Demonstrations},
+  title   = {Neural Motion Generator: Learning Ordered Multi-Goal Motion without Demonstrations},
   author  = {Chen Yang and Yueci Deng and Zhiyuan Hong and Xudong Han and Jian Chen and Jietao Chen and Kui Jia and Guiliang Liu},
   journal = {arXiv preprint},
   year    = {2026}

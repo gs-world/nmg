@@ -1,6 +1,6 @@
 # Neural Motion Generator (NMG)
 
-Static project website for **Neural Motion Generator: Learning Ordered Constraint Satisfaction without Demonstrations**.
+Static project website for **Neural Motion Generator: Learning Ordered Multi-Goal Motion without Demonstrations**.
 
 - Live page: https://gs-world.github.io/nmg/
 
