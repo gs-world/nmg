@@ -43,6 +43,7 @@ window.NMG_SITE_CONFIG = {
       { label: "Code", badge: "Coming Soon", icon: "code", url: "" }
     ],
     public: [
+      { label: "arXiv", icon: "arxiv", url: "https://arxiv.org/abs/2612.18506" },
       { label: "Paper (PDF)", icon: "paper", url: "./paper.pdf" },
       { label: "Code", badge: "Coming Soon", icon: "code", url: "" }
     ]
@@ -58,7 +59,7 @@ window.NMG_SITE_CONFIG = {
   bibtexPublic: `@article{yang2026nmg,
   title   = {Neural Motion Generator: Learning Ordered Multi-Goal Motion without Demonstrations},
   author  = {Chen Yang and Yueci Deng and Zhiyuan Hong and Xudong Han and Jian Chen and Jietao Chen and Kui Jia and Guiliang Liu},
-  journal = {arXiv preprint},
+  journal = {arXiv preprint arXiv:2612.18506},
   year    = {2026}
 }`
 };
